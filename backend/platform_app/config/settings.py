@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     # Data Service
     DATA_SERVICE_URL: str = "http://127.0.0.1:8001"
     DATA_SERVICE_TIMEOUT_SECONDS: float = 20.0
+    
+    ATREAL_DATA_SERVICE_URL: str = "http://127.0.0.1:8001"
+    ATREAL_INTERNAL_API_KEY: str | None = None
+    ATREAL_WORKSPACE_ID: str | None = None
 
     # Discovery
     MAX_CONCURRENT_RESEARCH: int = 5

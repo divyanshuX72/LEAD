@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 from typing import Any
@@ -14,9 +15,14 @@ class DataServiceClient:
     def __init__(
         self,
         base_url: str,
+        api_key: str,
         timeout: float = 20.0,
     ):
+        if not api_key or not api_key.strip():
+            raise ValueError("Data Service API key is not configured")
+
         self.base_url = base_url.rstrip("/")
+        self.api_key = api_key.strip()
         self.timeout = timeout
 
     async def _request(
@@ -28,6 +34,9 @@ class DataServiceClient:
 
         url = f"{self.base_url}{path}"
 
+        headers = kwargs.pop("headers", {})
+        headers["X-API-Key"] = self.api_key
+
         async with httpx.AsyncClient(
             timeout=self.timeout
         ) as client:
@@ -35,6 +44,7 @@ class DataServiceClient:
             response = await client.request(
                 method,
                 url,
+                headers=headers,
                 **kwargs,
             )
 
